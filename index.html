@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OK or NOK — Gizlilik Politikası</title>
+  <style>
+    :root {
+      --bg: #efeae2;
+      --surface: #faf7f2;
+      --border: #ded9d2;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --ok: #10b981;
+      --nok: #f43f5e;
+      --accent: #0ea5e9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px 36px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .ok { color: var(--ok); }
+    .or { color: var(--muted); font-weight: 500; font-size: 1.25rem; margin: 0 6px; }
+    .nok { color: var(--nok); }
+    .meta {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 6px 0 24px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 26px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    p, li {
+      font-size: 0.97rem;
+      color: var(--text);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+    li { margin-bottom: 6px; }
+    .note {
+      background: #f2ece3;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin: 14px 0;
+    }
+    a { color: #0284c7; }
+    .divider {
+      margin: 34px 0 22px;
+      border: none;
+      border-top: 2px dashed var(--border);
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="brand">
+      <h1><span class="ok">OK</span><span class="or">or</span><span class="nok">NOK</span></h1>
+    </div>
+    <p class="meta"><strong>Gizlilik Politikası</strong> &bull; Uygulama Paketi: <code>okornok.com</code> &bull; Son Güncelleme: 1 Ocak 2027</p>
+
+    <p>
+      Bu gizlilik politikası, <strong>OK or NOK</strong> mobil uygulamasının hangi verileri işlediğini,
+      bu verilerin nasıl saklandığını ve haklarınızı açıklar. Uygulamayı kullanarak bu politikada belirtilen
+      uygulamaları kabul etmiş olursunuz.
+    </p>
+
+    <h2>1. Toplanan ve İşlenen Veriler</h2>
+    <ul>
+      <li><strong>Yalnızca Cihazda Saklanan Yerel Veriler:</strong> Oluşturduğunuz özel soru listeleri, favori sorularınız, yerel profiliniz (takma ad, avatar emoji, çerçeve ve rozetler), daha önce görülen soru geçmişiniz, mini istatistikleriniz, uyum geçmişiniz, son oynanan oda kodlarınız ile tema, kart görünümü, ses paketi, dil, titreşim, +18 gizleme ve tur uzunluğu tercihleriniz yalnızca cihazınızda saklanır ve geliştirici sunucularına otomatik olarak gönderilmez.</li>
+      <li><strong>Paylaşım Kartı Görseli (İsteğe Bağlı):</strong> Sonuç kartını görsel olarak paylaşmayı seçtiğinizde PNG görseli yalnızca cihazınızda yerel olarak oluşturulur ve Android paylaşım menüsü üzerinden sizin seçtiğiniz uygulamaya iletilir.</li>
+      <li><strong>Çevrimiçi Grup Odaları, Tahmin/Bahis &amp; Cevap Kodları (İsteğe Bağlı):</strong> Bir grup odası oluşturduğunuzda, odaya katıldığınızda veya 6 haneli cevap kodu ürettiğinizde girdiğiniz <strong>oyuncu adı / takma ad</strong>, <strong>6 haneli oda kodu</strong>, <strong>soru listesi</strong>, <strong>OK/NOK cevapları</strong> ve isteğe bağlı eklediğiniz <strong>kısa gerekçe notları</strong>, <strong>emoji tepkileri</strong> ile <strong>grup tahminleri</strong>, yalnızca aynı odadaki diğer oyuncularla sonuçları paylaşabilmek amacıyla çevrimiçi veritabanında saklanır.</li>
+      <li><strong>Günün İkilemi &amp; Soru Önerisi (İsteğe Bağlı):</strong> Günün İkilemi'nde oy verdiğinizde yalnızca gün anahtarı ve anonim OK/NOK seçiminiz genel yüzde oranını hesaplamak amacıyla gönderilir; takma ad veya cihaz kimliği iletilmez. <em>Kendi Sorunu Öner</em> özelliğini kullandığınızda yalnızca seçtiğiniz kategori, dil kodu ve yazdığınız soru metni gönderilir.</li>
+      <li><strong>Toplanmayan Veriler:</strong> Uygulama kullanıcı hesabı oluşturma zorunluluğu sunmaz; e-posta adresi, telefon numarası, kimlik bilgisi, gerçek zamanlı konum (GPS), kamera, mikrofon, rehber veya ödeme bilgisi toplamaz.</li>
+    </ul>
+
+    <h2>2. Verilerin Kullanım Amacı</h2>
+    <ul>
+      <li>Oyunun temel işlevlerini çalıştırmak ve tercihlerinizi cihazda hatırlamak.</li>
+      <li>Aynı 6 haneli oda kodunu kullanan oyuncuların soruları ortak yanıtlamasını, tahmin yürütmesini ve OK/NOK sonuçlarını görmesini sağlamak.</li>
+      <li>Uygulama verileri reklam hedefleme amacıyla üçüncü taraflara satılmaz.</li>
+    </ul>
+
+    <h2>3. Üçüncü Taraf Hizmet Sağlayıcılar</h2>
+    <p>
+      Çevrimiçi grup odası, 6 haneli paylaşım kodu, Günün İkilemi oylaması ve soru önerisi özellikleri, bulut veritabanı ve API hizmeti olan
+      <strong>Supabase</strong> altyapısını kullanır. Çevrimiçi özellikleri kullanmadığınız sürece Supabase'e herhangi bir veri gönderilmez.
+      Supabase'in gizlilik politikasına
+      <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">supabase.com/privacy</a>
+      adresinden ulaşabilirsiniz.
+    </p>
+
+    <h2>4. Veri Güvenliği</h2>
+    <p>
+      Çevrimiçi özellikler kullanılırken uygulama ile veritabanı arasındaki tüm veri aktarımı
+      <strong>HTTPS / TLS</strong> şifrelemesi ile korunur.
+    </p>
+
+    <h2>5. Veri Saklama ve Silme Hakları</h2>
+    <ul>
+      <li><strong>Cihazdaki Veriler:</strong> Uygulama içindeki <em>Ayarlar &rarr; Tüm Verileri Sıfırla</em> seçeneğini kullanarak, Android ayarlarından uygulama verilerini temizleyerek veya uygulamayı cihazınızdan kaldırarak tüm yerel verilerinizi anında silebilirsiniz.</li>
+      <li><strong>Çevrimiçi Oda Verileri:</strong> Oluşturduğunuz veya katıldığınız bir grup odasına ait verilerin (oda kodu, takma ad, sorular ve cevaplar) silinmesini talep etmek için aşağıdaki iletişim e-posta adresine 6 haneli oda kodunu belirterek ulaşabilirsiniz. Talepler en geç 30 gün içinde işleme alınır.</li>
+    </ul>
+    <div class="note">
+      <strong>İpucu (Grup Odaları):</strong> Lütfen oyuncu adı / takma ad alanına, gerekçe notlarına ve özel soru listelerinize
+      gerçek ad-soyad, telefon numarası, adres veya hassas kişisel bilgi yazmayınız. Aynı 6 haneli oda koduna
+      sahip herkes o odadaki soru ve cevapları görüntüleyebilir.
+    </div>
+
+    <h2>6. Çocukların Gizliliği ve Yaş Sınırı</h2>
+    <p>
+      Uygulama 13 yaş altındaki çocuklara yönelik değildir ve bilerek çocuklardan kişisel veri toplamaz.
+      Uygulama içinde yer alan <strong>+18 Cesur</strong> kategorisi yalnızca 18 yaş ve üzeri kullanıcılar için
+      tasarlanmıştır ve açılmadan önce yaş doğrulama onayı ister.
+    </p>
+
+    <h2>7. Politikadaki Değişiklikler</h2>
+    <p>
+      Bu gizlilik politikası zaman zaman güncellenebilir. Güncel sürüm her zaman bu sayfada ve uygulama
+      içindeki <em>Ayarlar &rarr; Gizlilik Politikası</em> bölümünde yayımlanır.
+    </p>
+
+    <h2>8. İletişim</h2>
+    <p>
+      Gizlilik, veri erişimi veya veri silme talepleriniz için bizimle iletişime geçebilirsiniz:<br />
+      <strong>Geliştirici / E-posta:</strong> <a href="mailto:winiyaziuyg@gmail.com">winiyaziuyg@gmail.com</a>
+    </p>
+
+    <hr class="divider" />
+
+    <h2>English Summary (Google Play Review)</h2>
+    <p>
+      <strong>OK or NOK</strong> (<code>okornok.com</code>, Last Updated: January 1, 2027) stores custom question lists,
+      favorite questions, local profile (nickname, avatar emoji, frame, and badges), seen-question history, mini stats,
+      compatibility history, recent room codes, and app preferences (theme, card style, sound pack, language, vibration,
+      18+ filter, and round length) strictly locally on the user's device. Share-card PNG images are generated locally
+      and only shared if the user invokes the Android system share sheet.
+      No account, email, phone number, GPS location, contacts, camera, microphone, or payment data is collected.
+    </p>
+    <p>
+      When users voluntarily create or join an online group room (or generate a 6-character shareable answer code),
+      the chosen <strong>display name/nickname</strong>, <strong>6-character room code</strong>, <strong>question list</strong>,
+      <strong>OK/NOK answers</strong>, optional short <strong>rationale notes</strong>, <strong>emoji reactions</strong>,
+      and <strong>group bet guesses</strong> are transmitted securely over <strong>HTTPS/TLS</strong> and stored on
+      <strong>Supabase</strong> (<a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">supabase.com/privacy</a>)
+      solely to display shared group results. Dilemma of the Day votes send only the date key and an anonymous OK/NOK
+      selection (no nickname or device ID), and Question Suggestions send only the chosen category, language code, and
+      submitted question text. Data is not sold or used for third-party ad tracking.
+    </p>
+    <p>
+      Users may delete local data anytime via in-app reset options, clearing app storage, or uninstalling the app, and may request deletion
+      of online room data by emailing <a href="mailto:winiyaziuyg@gmail.com">winiyaziuyg@gmail.com</a> with the
+      6-character room code (processed within 30 days). The app is not directed to children under 13 and includes an
+      18+ confirmation gate before accessing the adult-oriented party mode.
+    </p>
+
+    <div class="footer">
+      &copy; 2027 OK or NOK &bull; Tüm hakları saklıdır.
+    </div>
+  </main>
+</body>
+</html>
