@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OK or NOK — Grup Odasına Katıl / Join Room</title>
+  <style>
+    :root {
+      --bg: #efeae2;
+      --surface: #faf7f2;
+      --border: #ded9d2;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --ok: #10b981;
+      --ok-dark: #059669;
+      --nok: #f43f5e;
+      --accent: #0ea5e9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .ok { color: var(--ok); }
+    .or { color: var(--muted); font-weight: 500; font-size: 1.25rem; margin: 0 6px; }
+    .nok { color: var(--nok); }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 20px; }
+    .code-box {
+      background: #f2ece3;
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 0 0 18px;
+    }
+    .code-lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .code-val { font-size: 2rem; font-weight: 800; letter-spacing: 0.12em; margin-top: 4px; color: #0f172a; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-ok { background: var(--ok); color: #ffffff; }
+    .btn-ok:hover { background: var(--ok-dark); }
+    .btn-alt { background: #e8e2d8; color: var(--text); }
+    .hint { font-size: 0.85rem; color: var(--muted); line-height: 1.5; margin-top: 12px; }
+    .links { margin-top: 18px; font-size: 0.85rem; }
+    .links a { color: #0284c7; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1><span class="ok">OK</span><span class="or">or</span><span class="nok">NOK</span></h1>
+    <p class="sub">Grup Odası Daveti &bull; Group Room Invite</p>
+
+    <div class="code-box">
+      <div class="code-lbl">Oda Kodu / Room Code</div>
+      <div id="codeText" class="code-val">OK-?</div>
+    </div>
+
+    <a id="openBtn" class="btn btn-ok" href="oknok://join/">Oyunda Aç / Open in OK or NOK</a>
+    <button id="copyBtn" class="btn btn-alt" type="button">Kodu Kopyala / Copy Code</button>
+
+    <p class="hint">
+      Uygulama açılmazsa <strong>OK or NOK</strong> uygulamasını açıp
+      <em>Online &rarr; Oda Kodunu Gir</em> ekranına kodu yapıştırabilirsin.<br />
+      If the app doesn't open automatically, paste the room code under <em>Online &rarr; Enter Room Code</em>.
+    </p>
+    <div class="links">
+      <a href="./">Gizlilik Politikası / Privacy Policy</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("c") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (raw.startsWith("OK") && raw.length === 8) raw = raw.slice(2);
+      var valid = /^[A-Z0-9]{6}$/.test(raw);
+      var codeText = document.getElementById("codeText");
+      var openBtn = document.getElementById("openBtn");
+      var copyBtn = document.getElementById("copyBtn");
+      var deepUrl = valid ? ("oknok://join/" + raw) : "oknok://join/";
+      codeText.textContent = valid ? ("OK-" + raw) : "KOD BULUNAMADI";
+      openBtn.setAttribute("href", deepUrl);
+      copyBtn.addEventListener("click", function () {
+        var val = valid ? ("OK-" + raw) : "";
+        if (val && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            copyBtn.textContent = "Kopyalandı! / Copied (" + val + ")";
+          });
+        } else if (val) {
+          copyBtn.textContent = val;
+        }
+      });
+      if (valid) {
+        setTimeout(function () { window.location.href = deepUrl; }, 220);
+      }
+    })();
+  </script>
+</body>
+</html>
